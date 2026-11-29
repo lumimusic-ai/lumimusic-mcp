@@ -21,6 +21,9 @@
   <a href="https://lumimusic.ai/mcp">
     <img src="https://img.shields.io/badge/Website-lumimusic.ai%2Fmcp-6D28D9?style=for-the-badge" alt="LumiMusic MCP Website" />
   </a>
+  <a href="https://glama.ai/mcp/connectors/ai.lumimusic/mcp">
+    <img src="https://glama.ai/mcp/connectors/ai.lumimusic/mcp/badges/score.svg" alt="LumiMusic MCP connector on Glama" height="28" />
+  </a>
 </p>
 
 ---
