@@ -1,0 +1,24 @@
+{
+  "name": "lumimusic",
+  "description": "Official LumiMusic AI Music Studio plugin marketplace for Claude Code.",
+  "owner": {
+    "name": "LumiMusic",
+    "email": "support@lumimusic.ai"
+  },
+  "plugins": [
+    {
+      "name": "lumimusic",
+      "displayName": "LumiMusic",
+      "description": "Generate songs across 7 AI models, remix tracks, split up to 12 stems, analyze BPM/key, and master audio via the LumiMusic Remote MCP server.",
+      "version": "1.0.0",
+      "author": {
+        "name": "LumiMusic",
+        "email": "support@lumimusic.ai"
+      },
+      "source": "./",
+      "category": "audio",
+      "license": "MIT",
+      "homepage": "https://lumimusic.ai/mcp"
+    }
+  ]
+}

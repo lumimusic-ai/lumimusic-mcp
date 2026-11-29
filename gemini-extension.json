@@ -1,0 +1,10 @@
+{
+  "name": "lumimusic",
+  "version": "1.0.0",
+  "description": "Official LumiMusic AI Music Studio extension for Gemini CLI — generate songs, remix tracks, split stems, analyze audio, and master releases via Remote MCP.",
+  "mcpServers": {
+    "lumimusic": {
+      "httpUrl": "https://mcp.lumimusic.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "lumimusic",
+  "displayName": "LumiMusic",
+  "version": "1.0.0",
+  "description": "Official LumiMusic AI Music Studio plugin for Cursor — hosted Remote MCP server and songwriting/production skills for full-song generation, remixing, stem splitting, and AI mastering.",
+  "author": {
+    "name": "LumiMusic",
+    "email": "support@lumimusic.ai",
+    "url": "https://lumimusic.ai"
+  },
+  "homepage": "https://lumimusic.ai/mcp",
+  "repository": "https://github.com/lumimusic-ai/lumimusic-mcp",
+  "license": "MIT",
+  "keywords": [
+    "lumimusic",
+    "mcp",
+    "ai-music",
+    "music-generation",
+    "audio",
+    "stem-separation",
+    "mastering"
+  ],
+  "logo": "assets/icon-400.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

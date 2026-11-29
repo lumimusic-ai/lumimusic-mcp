@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lumimusic",
+  "version": "1.0.0",
+  "description": "Official LumiMusic AI Music Studio plugin with remote MCP server and songwriting/production skills.",
+  "author": {
+    "name": "LumiMusic",
+    "url": "https://lumimusic.ai"
+  },
+  "homepage": "https://lumimusic.ai/mcp",
+  "repository": "https://github.com/lumimusic-ai/lumimusic-mcp",
+  "license": "MIT",
+  "keywords": [
+    "lumimusic",
+    "mcp",
+    "ai-music",
+    "music-generation",
+    "stem-separation",
+    "audio-mastering",
+    "songwriting"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "lumimusic",
+  "displayName": "LumiMusic",
+  "version": "1.0.0",
+  "description": "Official LumiMusic AI Music Studio plugin — generate songs across 7 AI models, remix tracks, split up to 12 stems, analyze audio, and master releases via the hosted Remote MCP server.",
+  "author": {
+    "name": "LumiMusic",
+    "email": "support@lumimusic.ai",
+    "url": "https://lumimusic.ai"
+  },
+  "homepage": "https://lumimusic.ai/mcp",
+  "repository": "https://github.com/lumimusic-ai/lumimusic-mcp",
+  "license": "MIT",
+  "keywords": [
+    "lumimusic",
+    "mcp",
+    "ai-music",
+    "music-generation",
+    "audio",
+    "stem-separation",
+    "mastering"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
