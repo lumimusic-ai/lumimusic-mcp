@@ -31,7 +31,7 @@
 ## Highlights
 
 - **Zero Local Setup, Zero API Keys**: Hosted Remote MCP over **Streamable HTTP** (`https://mcp.lumimusic.ai/mcp`) secured with **OAuth 2.1 + PKCE + Dynamic Client Registration (RFC 9728)**. Sign in once in your browser and revoke anytime in Account settings.
-- **Full End-to-End Studio in 14 Tools**: Songwriting, multi-model generation across **7 AI music engines** (`V4_5ALL`, `V5`, `V5_5`, `M9`, `M9_5`, `R1`, `R2`), reference audio, custom voices, track extension, remixing, curated voice covers, vocal/instrumental layering, 2/4/12-stem splitting, BPM/key analysis, AI mastering, lossless WAV export, and word-level LRC lyrics.
+- **Full End-to-End Studio in 13 Tools**: Songwriting, multi-model generation across **7 AI music engines** (`V4_5ALL`, `V5`, `V5_5`, `M9`, `M9_5`, `R1`, `R2`), reference audio, custom voices, track extension, remixing, vocal/instrumental layering, 2/4/12-stem splitting, BPM/key analysis, AI mastering, lossless WAV export, and word-level LRC lyrics.
 - **Live Web Studio Sync**: Every generated song, stem, and master syncs immediately to your [LumiMusic Library](https://lumimusic.ai/library) and Workspaces.
 - **Same Account & Auto-Refund Protection**: Included with every LumiMusic account (Free & paid plans) at no extra fee. Failed tasks—including upstream copyright filter blocks—automatically refund reserved credits.
 - **Safe by Design**: Non-destructive tool set with explicit MCP safety annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`). Track deletion and trashing are intentionally disabled over MCP.
@@ -170,7 +170,7 @@ Try pasting any of these into your connected AI assistant:
 
 ---
 
-## Available Tools (14)
+## Available Tools (13)
 
 ### Account, Polling & Audio Input
 
@@ -188,7 +188,6 @@ Try pasting any of these into your connected AI assistant:
 | `generate_music` | `mcp:create` | 10–20 cr / 2 songs | Generate original vocal or instrumental songs across 7 models (`V4_5ALL`, `V5`, `V5_5`, `M9`, `M9_5`, `R1`, `R2`), supporting structured lyrics, creative sliders, target duration (`10..360`s on `V5`/`V5_5`), reference audio, and custom voices (`M9`/`M9_5`). |
 | `extend_music` | `mcp:create` | 10–20 cr | Seamlessly continue an existing library track (`musicId`) or uploaded audio (`uploadId`) from a chosen timestamp (`continueAt`). |
 | `remix_music` | `mcp:create` | 10–20 cr | Re-arrange a library track or uploaded audio into a new genre, groove, or instrumentation (`R1` or V-series). |
-| `cover_with_voice` | `mcp:create` | 10 cr | Create an AI vocal cover using curated vocal personas from `lumimusic://catalog/cover-voices` with optional pitch shift (`-12` to `+12` semitones). |
 | `layer_vocals_or_instrumental` | `mcp:create` | 10–20 cr | Add AI vocals onto an instrumental (`action="add_vocals"`) or generate a full backing band around acapella vocals (`action="add_instrumental"`). |
 
 ### Audio Processing & Analysis
@@ -210,18 +209,17 @@ Try pasting any of these into your connected AI assistant:
 
 ## Built-in Resources & Prompts
 
-### MCP Resources (3)
+### MCP Resources (2)
 
 - `lumimusic://guides/models-and-routing` — Full model matrix (V-series, Mureka, R-series), plan gates, limits, and copyright-block recovery protocol.
 - `lumimusic://guides/songwriting-and-tags` — Zero-credit songwriting metatags (`[Intro]`, `[Verse]`, `[Chorus]`, `[Bridge]`, `[Outro]`) and high-signal style tag guide.
-- `lumimusic://catalog/cover-voices` — JSON catalog of curated vocal personas accepted by `cover_with_voice`.
 
 ### MCP Prompts (4)
 
 - `create-full-song` — End-to-end original songwriting and generation workflow.
 - `copyright-safe-retry` — Rewrite artist-referenced prompts into pure sonic descriptors and switch model families safely.
 - `reference-to-original` — Analyze a reference track or upload and produce an original song inspired by its arrangement.
-- `remix-or-cover-workflow` — Guided remix, extension, vocal layering, voice cover, or stem splitting workflow.
+- `remix-or-cover-workflow` — Guided remix, extension, vocal layering, or stem splitting workflow.
 
 ---
 

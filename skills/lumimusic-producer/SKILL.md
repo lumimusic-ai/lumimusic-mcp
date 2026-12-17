@@ -48,7 +48,7 @@ If `wait_for_task` returns `errorCode: "content_copyright_detected"` or `"source
 
 ## 4. Async Polling Pattern
 
-Creation, extension, remix, cover, vocal/instrumental layering, stem separation, and mastering tasks run asynchronously (typically 30–120s):
+Creation, extension, remix, vocal/instrumental layering, stem separation, and mastering tasks run asynchronously (typically 30–120s):
 1. Submit the task tool and note the returned `taskId`.
 2. Loop `wait_for_task(taskId=...)` (polls up to 20s per call) until `status` is `"completed"` or `"failed"`.
 3. Present track titles, `musicId` (`"{taskId}_{audioIndex}"`), durations, web preview links, and available download links clearly.
@@ -60,7 +60,7 @@ Creation, extension, remix, cover, vocal/instrumental layering, stem separation,
 - **Local file on disk**: call `prepare_audio_source()` (no `sourceUrl`) to mint a single-use HTTP `PUT` upload URL, upload the file (MP3/WAV/FLAC/OGG/WebM/M4A, `<= 20 MB`, `<= 8 min`), then pass the returned `uploadId` to:
   - `analyze_music` (2 cr, MP3/WAV/M4A `<= 15 MB`) -> extracts BPM, key, structure, and a recreation prompt.
   - `generate_music(referenceUploadId=...)` (MP3 only) -> creates original songs inspired by the reference.
-  - `remix_music`, `extend_music`, `cover_with_voice`, `layer_vocals_or_instrumental`, `separate_audio`, or `master_and_export(action="master")`.
+  - `remix_music`, `extend_music`, `layer_vocals_or_instrumental`, `separate_audio`, or `master_and_export(action="master")`.
 
 ## 6. Post-Production & Release Pipeline
 
