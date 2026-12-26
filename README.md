@@ -31,7 +31,7 @@
 ## Highlights
 
 - **Zero Local Setup, Zero API Keys**: Hosted Remote MCP over **Streamable HTTP** (`https://mcp.lumimusic.ai/mcp`) secured with **OAuth 2.1 + PKCE + Dynamic Client Registration (RFC 9728)**. Sign in once in your browser and revoke anytime in Account settings.
-- **Full End-to-End Studio in 13 Tools**: Songwriting, multi-model generation across **7 AI music engines** (`V4_5ALL`, `V5`, `V5_5`, `M9`, `M9_5`, `R1`, `R2`), reference audio, custom voices, track extension, remixing, vocal/instrumental layering, 2/4/12-stem splitting, BPM/key analysis, AI mastering, lossless WAV export, and word-level LRC lyrics.
+- **Full End-to-End Studio in 13 Tools**: Songwriting, multi-model generation across **11 AI music engines in 4 families** (`V4_5ALL`, `V5`, `V5_5`, `V6`, `V6_CREATIVE`, `M9`, `M9_5`, `ACE_V1`, `ACE_V1_1`, `R1`, `R2`), optional `maxMode` (2× credits on V-series), reference audio, custom voices, track extension, remixing, vocal/instrumental layering, 2/4/12-stem splitting, BPM/key analysis, AI mastering, lossless WAV/FLAC export, and word-level LRC lyrics.
 - **Live Web Studio Sync**: Every generated song, stem, and master syncs immediately to your [LumiMusic Library](https://lumimusic.ai/library) and Workspaces.
 - **Same Account & Auto-Refund Protection**: Included with every LumiMusic account (Free & paid plans) at no extra fee. Failed tasks—including upstream copyright filter blocks—automatically refund reserved credits.
 - **Safe by Design**: Non-destructive tool set with explicit MCP safety annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`). Track deletion and trashing are intentionally disabled over MCP.
@@ -185,10 +185,10 @@ Try pasting any of these into your connected AI assistant:
 
 | Tool | Scope | Cost | Description |
 | --- | --- | --- | --- |
-| `generate_music` | `mcp:create` | 10–20 cr / 2 songs | Generate original vocal or instrumental songs across 7 models (`V4_5ALL`, `V5`, `V5_5`, `M9`, `M9_5`, `R1`, `R2`), supporting structured lyrics, creative sliders, target duration (`10..360`s on `V5`/`V5_5`), reference audio, and custom voices (`M9`/`M9_5`). |
-| `extend_music` | `mcp:create` | 10–20 cr | Seamlessly continue an existing library track (`musicId`) or uploaded audio (`uploadId`) from a chosen timestamp (`continueAt`). |
-| `remix_music` | `mcp:create` | 10–20 cr | Re-arrange a library track or uploaded audio into a new genre, groove, or instrumentation (`R1` or V-series). |
-| `layer_vocals_or_instrumental` | `mcp:create` | 10–20 cr | Add AI vocals onto an instrumental (`action="add_vocals"`) or generate a full backing band around acapella vocals (`action="add_instrumental"`). |
+| `generate_music` | `mcp:create` | 10–20 cr / 2 songs | Generate original vocal or instrumental songs across 11 models (`V4_5ALL`, `V5`, `V5_5`, `V6`, `V6_CREATIVE`, `M9`, `M9_5`, `ACE_V1`, `ACE_V1_1`, `R1`, `R2`), supporting structured lyrics, optional `maxMode` (20 cr on V-series in custom mode), creative sliders, target duration (`10..360`s on V-series, `30..360`s on `ACE_V1`, `120..300`s on `M9_5` without attachments), reference audio (V-series, Mureka, `ACE_V1_1`), and custom voices (`M9`/`M9_5`). |
+| `extend_music` | `mcp:create` | 10–20 cr | Seamlessly continue an existing library track (`musicId`) or uploaded audio (`uploadId`) from a chosen timestamp (`continueAt`) across V-series (optional `maxMode`) or `R1`. |
+| `remix_music` | `mcp:create` | 10–20 cr | Re-arrange a library track or uploaded audio into a new genre, groove, or instrumentation (`R1` with instrumental & tuning controls, `M9`/`M9_5`, `ACE_V1_1`, or V-series with optional `maxMode`). |
+| `layer_vocals_or_instrumental` | `mcp:create` | 10–20 cr | Add AI vocals onto an instrumental (`action="add_vocals"`, V-series w/ optional `maxMode` or `R1`) or generate a full backing band around acapella vocals (`action="add_instrumental"`, V-series w/ optional `maxMode`). |
 
 ### Audio Processing & Analysis
 
@@ -203,7 +203,7 @@ Try pasting any of these into your connected AI assistant:
 | --- | --- | --- | --- |
 | `browse_library` | `mcp:read` | Read-only | List, search, filter, and inspect generated songs, separated stems, and music analyses. |
 | `manage_workspaces` | `mcp:organize` | Non-destructive | List, create, and rename workspaces; move tracks; toggle favorites; rename track titles. |
-| `master_and_export` | `mcp:create` | 0 or 10 cr | Run studio AI mastering (`action="master"`, 10 cr, genre preset or reference track, MP3/WAV/FLAC), export lossless WAV (`action="export_wav"`, 0 cr, Pro+/Credit Pack), or extract word-level timestamps + `.lrc` lyrics (`action="timestamped_lyrics"`, 0 cr, Starter+/Credit Pack). |
+| `master_and_export` | `mcp:create` | 0 or 10 cr | Run studio AI mastering (`action="master"`, 10 cr, genre preset or reference track, MP3/WAV/FLAC), export lossless WAV/FLAC (`action="export_wav"`, 0 cr, Pro+/Credit Pack), or extract word-level timestamps + `.lrc` lyrics (`action="timestamped_lyrics"`, 0 cr, Starter+/Credit Pack). |
 
 ---
 
@@ -211,7 +211,7 @@ Try pasting any of these into your connected AI assistant:
 
 ### MCP Resources (2)
 
-- `lumimusic://guides/models-and-routing` — Full model matrix (V-series, Mureka, R-series), plan gates, limits, and copyright-block recovery protocol.
+- `lumimusic://guides/models-and-routing` — Full 11-model matrix (V-series, Mureka, ACE, R-series), plan gates, limits, and copyright-block recovery protocol.
 - `lumimusic://guides/songwriting-and-tags` — Zero-credit songwriting metatags (`[Intro]`, `[Verse]`, `[Chorus]`, `[Bridge]`, `[Outro]`) and high-signal style tag guide.
 
 ### MCP Prompts (4)
@@ -227,12 +227,15 @@ Try pasting any of these into your connected AI assistant:
 
 | Model Key | Family | Cost (2 songs) | Plan Gate | Highlights |
 | --- | --- | --- | --- | --- |
-| `V4_5ALL` | V-Series | 10 credits | Free+ | Fast, versatile default with reference audio & word-level lyrics |
-| `V5` / `V5_5` | V-Series | 10 credits | Starter+ | Richer vocals, creative sliders, explicit target duration (`10..360`s) |
-| `M9` | Mureka | 10 credits | Free+ | Strong long-form melody, multilingual vocals, custom voices (`voiceId`) |
-| `M9_5` | Mureka | 15 credits | Starter+ | Higher-fidelity Mureka vocals, custom voices, reference audio |
-| `R1` | R-Series | 20 credits | Free+ | Independent MusicGPT pipeline, acoustic realism, copyright-block fallback |
-| `R2` | R-Series | 20 credits | Starter+ | Upgraded R-series realism & independent fallback pipeline |
+| `V4_5ALL` | V-Series | 10 cr (20 Max) | Free+ | Fast, versatile default with custom duration (`10..360`s), reference audio, `maxMode`, & word-level lyrics |
+| `V5` / `V5_5` | V-Series | 10 cr (20 Max) | Starter+ | Richer vocals, creative sliders (`variety`, `styleWeight`, `weirdnessConstraint`), custom duration (`10..360`s), `maxMode`, & reference audio |
+| `V6` / `V6_CREATIVE` | V-Series | 10 cr (20 Max) | Starter+ | Flagship V-series vocal clarity & studio arrangement (`V6_CREATIVE` for bolder experimentation), `maxMode`, custom duration (`10..360`s), & reference audio |
+| `M9` | Mureka | 10 cr | Free+ | Strong long-form melody, multilingual vocals, custom voices (`voiceId`), reference audio, & `remix_music` support |
+| `M9_5` | Mureka | 15 cr | Starter+ | Higher-fidelity Mureka vocals, custom voices, reference audio, custom duration (`120..300`s) & `weirdnessConstraint` (without attachments), & `remix_music` |
+| `ACE_V1` | ACE | 10 cr | Free+ | Fast studio-clean vocals, `negativeTags`, `styleWeight`, custom duration (`30..360`s), & lossless FLAC export |
+| `ACE_V1_1` | ACE | 15 cr | Starter+ | Score-aware richer arrangements, `styleWeight`, reference audio (`audioWeight`), melody-preserving covers & instrumental remixes in `remix_music`, & lossless FLAC export |
+| `R1` | R-Series | 20 cr | Free+ | Independent pipeline, acoustic realism, copyright-block fallback, plus instrumental & tuning controls in `remix_music` |
+| `R2` | R-Series | 20 cr | Starter+ | Upgraded R-series realism & independent fallback pipeline |
 
 ---
 

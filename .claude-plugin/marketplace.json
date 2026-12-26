@@ -9,7 +9,7 @@
     {
       "name": "lumimusic",
       "displayName": "LumiMusic",
-      "description": "Generate songs across 7 AI models, remix tracks, split up to 12 stems, analyze BPM/key, and master audio via the LumiMusic Remote MCP server.",
+      "description": "Generate songs across 11 AI models, remix tracks, split up to 12 stems, analyze BPM/key, and master audio via the LumiMusic Remote MCP server.",
       "version": "1.0.0",
       "author": {
         "name": "LumiMusic",

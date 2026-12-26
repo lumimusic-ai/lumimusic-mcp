@@ -3,7 +3,7 @@
   "name": "lumimusic",
   "displayName": "LumiMusic",
   "version": "1.0.0",
-  "description": "Official LumiMusic AI Music Studio plugin — generate songs across 7 AI models, remix tracks, split up to 12 stems, analyze audio, and master releases via the hosted Remote MCP server.",
+  "description": "Official LumiMusic AI Music Studio plugin — generate songs across 11 AI models, remix tracks, split up to 12 stems, analyze audio, and master releases via the hosted Remote MCP server.",
   "author": {
     "name": "LumiMusic",
     "email": "support@lumimusic.ai",
